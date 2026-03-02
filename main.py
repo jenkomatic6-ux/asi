@@ -48,6 +48,18 @@ def randomDataQuote():
 
     return random.choice(quotes)
 
+@app.route("/randomNumber")
+def randomNumber():
+    return render_template("randomDataNumber.html")
+
+
+@app.route("/randomDataNumber")
+def randomDataNumber():
+    print(request.args)
+    minimum = request.args["vrednost1"]
+    maksimum = request.args["vrednost2"]
+    tmp =  random.randint(int(minimum),int(maksimum))
+    return {"rnd" : tmp}
 
 
 app.run(debug = True)
