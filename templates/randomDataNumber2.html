@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Coinflip</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+
+<body>
+    <h1>Met kovanca:</h1>
+    <div id="coin"> Pritisni gumb za random number </div>
+    <input id="vnos1" type="number">
+    <input id="vnos2" type="number">
+    <button onclick="btnClick()" type="button">RANDOM!</button>
+
+
+
+</body>
+
+</html>
+
+<script>
+    function btnClick() {
+        var divCoin = document.getElementById("coin")
+        var minimum = document.getElementById("vnos1").value
+        var maximum = document.getElementById("vnos2").value
+        
+
+        $.ajax({
+            url: "/randomDataNumber2",
+            method: "POST",
+            data: {
+                vrednost1: minimum,
+                vrednost2: maximum 
+            },
+            success: function (result) {
+                console.log(result)
+                divCoin.innerHTML = result.rnd
+            }
+        });
+        //setInterval(btnClick,1000)
+    
+    }
+
+
+
+</script>

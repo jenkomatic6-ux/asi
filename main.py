@@ -62,4 +62,19 @@ def randomDataNumber():
     return {"rnd" : tmp}
 
 
+
+@app.route("/randomDataNumber2",methods = ["GET","POST"])
+def randomDataNumber2():
+    if request.method == "POST":
+        minimum = request.form["vrednost1"]
+        maksimum = request.form["vrednost2"]
+        tmp =  random.randint(int(minimum),int(maksimum))
+        return {"rnd" : tmp}
+        
+    else:
+        return render_template("randomDataNumber2.html")
+
+
+
+
 app.run(debug = True)
